@@ -1,0 +1,2 @@
+Пользователь создан: test_ye4hek@yandex.ru
+Фикстура: пользователь test_ye4hek@yandex.ru удален
