@@ -22,19 +22,23 @@ class TestLoginCourier:
     
 
     @allure.title("Вход с неверным логином и/или паролем")
-    def test_auth_user_with_incorrect_login_and_password(self):
+    def test_auth_user_with_incorrect_password(self):
         incorrect_password = {
             "email": "zolotko_32@yandex.ru",  
             "password": fake.password()     
         }
         response = CreateUserMethod.auth_user(incorrect_password)
         assert response.status_code == 401 
+        
+    def test_auth_user_with_incorrect_login(self):
         incorrect_email = {
             "email": fake.email(),  
             "password": "12345qwer"     
         }
         response = CreateUserMethod.auth_user(incorrect_email)
         assert response.status_code == 401
+    
+    def test_auth_user_with_incorrect_login_and_password(self):
         incorrect_all = {
             "email": fake.email(),  
             "password": fake.password()     

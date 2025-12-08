@@ -22,14 +22,13 @@ def temporary_user():
     data = {
         "email": f"test_{unique_suffix}@yandex.ru",
         "password": "password123",
-        "name": "User{random_str}"
+        "name": f"User{random_str}"
     }
     response = requests.post(f'{Url.BASE_URL}{Url.CREATE_USER}', json=data)
     if response.status_code != 200:
         pytest.skip(f"Не удалось создать пользователя: {response.status_code}")
     response_json = response.json()
     token = response_json.get("accessToken")
-    print(f"Пользователь создан: {data['email']}")
     data["access_token"] = token
     
     yield data
@@ -37,10 +36,7 @@ def temporary_user():
     # Удаляем пользователя после теста
     if token:
         delete_response = delete_user_by_token(token)
-        if delete_response.status_code == 202:
-            print(f"Фикстура: пользователь {data['email']} удален")
-        else:
-            print(f"Фикстура: не удалось удалить пользователя {delete_response.status_code}")
+        
 
 
 @pytest.fixture
