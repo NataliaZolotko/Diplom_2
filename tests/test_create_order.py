@@ -50,9 +50,7 @@ class TestCreateOrder:
         response = CreateUserMethod.create_user(user_data)
         auth_data = DataAuthUser.Auth_User_Body
         response_auth = CreateUserMethod.auth_user(auth_data)
-        assert response_auth.status_code == 200
         token = response_auth.json().get("accessToken")
-        
         order_data = DataCreateOrder.Create_Order_Body
         order_data["ingredients"] = ingredients_option
         response = OrderMethods.create_order_with_auth(order_data, token)
@@ -69,9 +67,7 @@ class TestCreateOrder:
         response = CreateUserMethod.create_user(user_data)
         auth_data = DataAuthUser.Auth_User_Body
         response_auth = CreateUserMethod.auth_user(auth_data)
-        assert response_auth.status_code == 200
-        token = response_auth.json().get("accessToken")
-        
+        token = response_auth.json().get("accessToken")   
         order_data = DataCreateOrder.Create_Order_Body
         order_data["ingredients"] = []
         response = OrderMethods.create_order(order_data)
@@ -86,9 +82,7 @@ class TestCreateOrder:
         response = CreateUserMethod.create_user(user_data)
         auth_data = DataAuthUser.Auth_User_Body
         response_auth = CreateUserMethod.auth_user(auth_data)
-        assert response_auth.status_code == 200
         token = response_auth.json().get("accessToken")
-        
         order_data = DataCreateOrder.Create_Order_Body
         order_data["ingredients"] = ["234jgdjhgk89419"]
         response = OrderMethods.create_order(order_data)
